@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zolfah — Settings</title>
+  <link rel="stylesheet" href="options.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="zo-options" id="zo-options">
+    <!-- Sidebar -->
+    <nav class="zo-options__sidebar">
+      <div class="zo-options__brand">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="url(#optGrad)" stroke-width="2"/>
+          <path d="M8 12C8 9.79 9.79 8 12 8V16C9.79 16 8 14.21 8 12Z" fill="url(#optGrad)"/>
+          <defs>
+            <linearGradient id="optGrad" x1="4" y1="4" x2="20" y2="20">
+              <stop offset="0%" stop-color="#6EA8FE"/>
+              <stop offset="100%" stop-color="#B4A7D6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="zo-options__brand-name">Zolfah Settings</span>
+      </div>
+
+      <div class="zo-options__nav">
+        <button class="zo-options__nav-item active" data-section="sites">🌐 Site Settings</button>
+        <button class="zo-options__nav-item" data-section="templates">🎨 Templates</button>
+        <button class="zo-options__nav-item" data-section="rules">📋 Category Rules</button>
+        <button class="zo-options__nav-item" data-section="shortcuts">⌨️ Shortcuts</button>
+        <button class="zo-options__nav-item" data-section="data">💾 Data & Sync</button>
+        <button class="zo-options__nav-item" data-section="about">ℹ️ About</button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="zo-options__main">
+      <!-- Sites Section -->
+      <section class="zo-options__section active" id="section-sites">
+        <h2>Site Settings</h2>
+        <p class="zo-options__desc">Manage per-site dark mode configurations. Each site remembers its own settings.</p>
+
+        <div class="zo-options__table-container">
+          <table class="zo-options__table" id="sites-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Template</th>
+                <th>Last Modified</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sites-tbody">
+              <tr><td colspan="4" class="zo-options__empty">Loading site settings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Templates Section -->
+      <section class="zo-options__section" id="section-templates">
+        <h2>Custom Templates</h2>
+        <p class="zo-options__desc">Your saved custom templates. Built-in templates cannot be edited.</p>
+
+        <div class="zo-options__grid" id="custom-templates-grid">
+          <div class="zo-options__empty">Loading templates...</div>
+        </div>
+      </section>
+
+      <!-- Rules Section -->
+      <section class="zo-options__section" id="section-rules">
+        <h2>Category Rules</h2>
+        <p class="zo-options__desc">Define rules to automatically apply templates to categories of sites.</p>
+        <p class="zo-options__desc" style="font-size: 12px; color: var(--zo-text-tertiary);">
+          Priority: Per-page override → Per-domain pin → Category rule → Global default
+        </p>
+
+        <div class="zo-options__form" id="rule-form">
+          <input type="text" class="zo-options__input" id="rule-pattern" placeholder="Pattern (e.g., *.gov, reddit.com)">
+          <select class="zo-options__select" id="rule-template">
+            <option value="">Select template...</option>
+          </select>
+          <input type="text" class="zo-options__input" id="rule-category" placeholder="Category tag (e.g., coding)">
+          <button class="zo-options__btn zo-options__btn--primary" id="btn-add-rule">Add Rule</button>
+        </div>
+
+        <div class="zo-options__table-container">
+          <table class="zo-options__table" id="rules-table">
+            <thead>
+              <tr>
+                <th>Pattern / Category</th>
+                <th>Template</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rules-tbody">
+              <tr><td colspan="4" class="zo-options__empty">No rules defined yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Shortcuts Section -->
+      <section class="zo-options__section" id="section-shortcuts">
+        <h2>Keyboard Shortcuts</h2>
+        <p class="zo-options__desc">Configure keyboard shortcuts. Changes require a browser restart to take effect.</p>
+
+        <div class="zo-options__shortcuts-list">
+          <div class="zo-options__shortcut-row">
+            <span class="zo-options__shortcut-name">Toggle Dark Mode</span>
+            <kbd class="zo-options__kbd">Alt + D</kbd>
+          </div>
+          <div class="zo-options__shortcut-row">
+            <span class="zo-options__shortcut-name">Cycle Templates</span>
+            <kbd class="zo-options__kbd">Alt + T</kbd>
+          </div>
+          <div class="zo-options__shortcut-row">
+            <span class="zo-options__shortcut-name">Element Picker</span>
+            <kbd class="zo-options__kbd">Alt + P</kbd>
+          </div>
+          <div class="zo-options__shortcut-row">
+            <span class="zo-options__shortcut-name">Reading Mode</span>
+            <kbd class="zo-options__kbd">Alt + R</kbd>
+        </div>
+
+        <p class="zo-options__hint">To change shortcuts, visit <a href="chrome://extensions/shortcuts" class="zo-options__link">chrome://extensions/shortcuts</a></p>
+      </section>
+
+      <!-- Data & Sync Section -->
+      <section class="zo-options__section" id="section-data">
+        <h2>Data & Sync</h2>
+        <p class="zo-options__desc">Export, import, and sync your Zolfah settings.</p>
+
+        <div class="zo-options__card">
+          <h3>Backup & Restore</h3>
+          <div class="zo-options__actions">
+            <button class="zo-options__btn zo-options__btn--primary" id="btn-opt-export">Export All Settings</button>
+            <button class="zo-options__btn zo-options__btn--secondary" id="btn-opt-import">Import Settings</button>
+          </div>
+          <input type="file" id="file-opt-import" accept=".json" style="display: none;">
+        </div>
+
+        <div class="zo-options__card">
+          <h3>Sync</h3>
+          <p class="zo-options__desc">Sync preferences across devices using Chrome's built-in sync.</p>
+          <label class="zo-options__switch">
+            <input type="checkbox" id="chk-sync-enabled">
+            <span class="zo-options__switch-track"></span>
+            <span class="zo-options__switch-label">Enable Chrome Sync</span>
+          </label>
+          <p class="zo-options__hint">Note: Chrome sync has a 100KB limit. Only preferences and small settings will sync. Full site configurations are stored locally.</p>
+        </div>
+
+        <div class="zo-options__card zo-options__card--danger">
+          <h3>Reset</h3>
+          <p class="zo-options__desc">Remove all Zolfah data and restore factory defaults.</p>
+          <button class="zo-options__btn zo-options__btn--danger" id="btn-opt-reset">Reset All Settings</button>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="zo-options__section" id="section-about">
+        <h2>About Zolfah</h2>
+        <div class="zo-options__about">
+          <div class="zo-options__about-logo">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="url(#aboutGrad)" stroke-width="2"/>
+              <path d="M8 12C8 9.79 9.79 8 12 8V16C9.79 16 8 14.21 8 12Z" fill="url(#aboutGrad)"/>
+              <defs>
+                <linearGradient id="aboutGrad" x1="4" y1="4" x2="20" y2="20">
+                  <stop offset="0%" stop-color="#6EA8FE"/>
+                  <stop offset="100%" stop-color="#B4A7D6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>Zolfah</h3>
+          <p class="zo-options__version">Version 1.0.0</p>
+          <p class="zo-options__desc">The ultimate dark mode experience — layered controls, smart theming, accessibility-first design.</p>
+
+          <div class="zo-options__features">
+            <div class="zo-options__feature">🎨 Independent property controls</div>
+            <div class="zo-options__feature">📐 Contrast curve editor</div>
+            <div class="zo-options__feature">🔍 Element picker</div>
+            <div class="zo-options__feature">🎭 7 curated templates</div>
+            <div class="zo-options__feature">♿ WCAG contrast checker</div>
+            <div class="zo-options__feature">📖 Reading mode</div>
+            <div class="zo-options__feature">🌙 Time-of-day adaptation</div>
+            <div class="zo-options__feature">👁️ Color blindness simulation</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/template-schema.js"></script>
+  <script src="../lib/message-bus.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

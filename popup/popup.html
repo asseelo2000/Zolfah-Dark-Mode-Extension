@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zolfah — Dark Mode</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="zolfah-popup" id="zolfah-popup">
+    <!-- Header -->
+    <header class="zo-header" id="zo-header">
+      <div class="zo-header__brand">
+        <div class="zo-logo" id="zo-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="url(#grad1)" stroke-width="2"/>
+            <path d="M8 12C8 9.79 9.79 8 12 8V16C9.79 16 8 14.21 8 12Z" fill="url(#grad1)"/>
+            <defs>
+              <linearGradient id="grad1" x1="4" y1="4" x2="20" y2="20">
+                <stop offset="0%" stop-color="#6EA8FE"/>
+                <stop offset="100%" stop-color="#B4A7D6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="zo-header__title">Zolfah</h1>
+        <span class="zo-header__subtitle" id="zo-site-name">Loading...</span>
+      </div>
+      <div class="zo-header__actions">
+        <button class="zo-toggle" id="zo-master-toggle" title="Toggle dark mode (Alt+D)" aria-label="Toggle dark mode">
+          <div class="zo-toggle__track">
+            <div class="zo-toggle__thumb"></div>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="zo-tabs" id="zo-tabs" role="tablist">
+      <button class="zo-tab active" data-tab="controls" role="tab" aria-selected="true" id="tab-controls">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a1 1 0 011 1v1.268A2 2 0 0110.732 7H13a1 1 0 110 2h-2.268A2 2 0 019 10.732V13a1 1 0 11-2 0v-2.268A2 2 0 015.268 9H3a1 1 0 110-2h2.268A2 2 0 017 5.268V4a1 1 0 011-1z"/></svg>
+        Controls
+      </button>
+      <button class="zo-tab" data-tab="templates" role="tab" aria-selected="false" id="tab-templates">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V3zm0 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1V8zm8 0a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1h-2a1 1 0 01-1-1V8z"/></svg>
+        Themes
+      </button>
+      <button class="zo-tab" data-tab="curve" role="tab" aria-selected="false" id="tab-curve">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 14V2h1v10.293l3.146-3.147a.5.5 0 01.708 0L8 11.293l5.146-5.147a.5.5 0 01.708.708l-5.5 5.5a.5.5 0 01-.708 0L5.5 10.207 2.707 13H14v1H1z"/></svg>
+        Curve
+      </button>
+      <button class="zo-tab" data-tab="accessibility" role="tab" aria-selected="false" id="tab-accessibility">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 110 4 2 2 0 010-4zM6 6h4l1.5 3h-1.118l-.882-1.764L8 11l-1.5-4.764L5.618 9H4.5L6 6z"/></svg>
+        A11y
+      </button>
+      <button class="zo-tab" data-tab="advanced" role="tab" aria-selected="false" id="tab-advanced">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 4.754a3.246 3.246 0 100 6.492 3.246 3.246 0 000-6.492zM5.754 8a2.246 2.246 0 114.492 0 2.246 2.246 0 01-4.492 0z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 01-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 01-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 01.52 1.255l-.16.292c-.892 1.64.902 3.434 2.541 2.54l.292-.159a.873.873 0 011.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 011.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 01.52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 01-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 01-1.255-.52l-.094-.319z"/></svg>
+        More
+      </button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <div class="zo-panels">
+      <!-- ═══ Controls Panel ═══ -->
+      <section class="zo-panel active" id="panel-controls" role="tabpanel" aria-labelledby="tab-controls">
+        <!-- Background Darkness -->
+        <div class="zo-control-group" id="control-bg-darkness">
+          <div class="zo-control-group__header">
+            <label class="zo-label" for="slider-bg-darkness">Background Darkness</label>
+            <span class="zo-value" id="value-bg-darkness">85%</span>
+          </div>
+          <input type="range" class="zo-slider" id="slider-bg-darkness" min="0" max="100" value="85">
+        </div>
+
+        <!-- Text Color -->
+        <div class="zo-control-group" id="control-text-color">
+          <div class="zo-control-group__header">
+            <label class="zo-label" for="picker-text-color">Text Color</label>
+            <div class="zo-color-input-wrap">
+              <input type="color" class="zo-color-picker" id="picker-text-color" value="#E0E0E0">
+              <span class="zo-value zo-value--hex" id="value-text-color">#E0E0E0</span>
+            </div>
+          </div>
+          <div class="zo-control-group__sub">
+            <label class="zo-label zo-label--sub" for="slider-text-brightness">Brightness</label>
+            <input type="range" class="zo-slider zo-slider--small" id="slider-text-brightness" min="0" max="100" value="85">
+            <span class="zo-value zo-value--small" id="value-text-brightness">85%</span>
+          </div>
+          <div class="zo-contrast-badge" id="contrast-text" title="WCAG contrast ratio">
+            <span class="zo-contrast-badge__ratio">—</span>
+            <span class="zo-contrast-badge__level">—</span>
+          </div>
+        </div>
+
+        <!-- Link Colors -->
+        <div class="zo-control-group" id="control-link-colors">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Link Colors</label>
+          </div>
+          <div class="zo-control-row">
+            <div class="zo-control-field">
+              <label class="zo-label zo-label--sub" for="picker-link-unvisited">Unvisited</label>
+              <div class="zo-color-input-wrap">
+                <input type="color" class="zo-color-picker" id="picker-link-unvisited" value="#6EA8FE">
+                <span class="zo-value zo-value--hex" id="value-link-unvisited">#6EA8FE</span>
+              </div>
+            </div>
+            <div class="zo-control-field">
+              <label class="zo-label zo-label--sub" for="picker-link-visited">Visited</label>
+              <div class="zo-color-input-wrap">
+                <input type="color" class="zo-color-picker" id="picker-link-visited" value="#B4A7D6">
+                <span class="zo-value zo-value--hex" id="value-link-visited">#B4A7D6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Border Contrast -->
+        <div class="zo-control-group" id="control-border-contrast">
+          <div class="zo-control-group__header">
+            <label class="zo-label" for="slider-border-contrast">Border / Divider Contrast</label>
+            <span class="zo-value" id="value-border-contrast">30%</span>
+          </div>
+          <input type="range" class="zo-slider" id="slider-border-contrast" min="0" max="100" value="30">
+        </div>
+
+        <!-- Image Treatment -->
+        <div class="zo-control-group" id="control-image-treatment">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Image & Video Treatment</label>
+          </div>
+          <div class="zo-segmented" id="seg-image-treatment">
+            <button class="zo-segmented__btn active" data-value="untouched">Untouched</button>
+            <button class="zo-segmented__btn" data-value="dimmed">Dimmed</button>
+            <button class="zo-segmented__btn" data-value="inverted">Inverted</button>
+            <button class="zo-segmented__btn" data-value="grayscale">Grayscale</button>
+          </div>
+        </div>
+
+        <!-- Content Preservation -->
+        <div class="zo-control-group zo-control-group--compact" id="control-preservation">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Content Preservation</label>
+          </div>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Preserve Images</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-preserve-images" checked>
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Preserve Video</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-preserve-video" checked>
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Preserve Background Images</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-preserve-bg-images" checked>
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Smart Brand Color Preservation</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-brand-preservation" checked>
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+        </div>
+
+        <!-- Actions -->
+        <div class="zo-actions" id="controls-actions">
+          <button class="zo-btn zo-btn--ghost" id="btn-reset-controls" title="Reset all controls to default">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 100 10A5 5 0 008 3zM2 8a6 6 0 1110.89-3.477l.708-.707A7 7 0 102 8z"/><path d="M8 1v3.5L5.5 2.5 8 1z"/></svg>
+            Reset
+          </button>
+          <button class="zo-btn zo-btn--ghost" id="btn-set-global" title="Set current as global default">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 8a8 8 0 1116 0A8 8 0 010 8zm8-6a6 6 0 100 12A6 6 0 008 2z"/><path d="M8 4a4 4 0 100 8 4 4 0 000-8z"/></svg>
+            Set as Global
+          </button>
+          <button class="zo-btn zo-btn--primary" id="btn-element-picker" title="Pick element to customize (Alt+P)">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 0l9 9-4 1 3.5 5.5-1.5 1-3.5-5.5-1 4z"/></svg>
+            Pick Element
+          </button>
+        </div>
+
+        <!-- Element Overrides List -->
+        <div class="zo-overrides-section" id="overrides-section" style="display: none;">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Element Overrides</label>
+            <span class="zo-badge" id="overrides-count">0</span>
+          </div>
+          <div class="zo-overrides-list" id="overrides-list"></div>
+        </div>
+      </section>
+
+      <!-- ═══ Templates Panel ═══ -->
+      <section class="zo-panel" id="panel-templates" role="tabpanel" aria-labelledby="tab-templates">
+        <div class="zo-templates-grid" id="templates-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="zo-divider"></div>
+
+        <!-- Auto-suggest -->
+        <div class="zo-auto-suggest" id="auto-suggest-section" style="display: none;">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Suggested Theme</label>
+            <span class="zo-badge zo-badge--accent">Auto</span>
+          </div>
+          <div class="zo-template-card zo-template-card--suggested" id="suggested-template-card">
+            <div class="zo-template-card__preview" id="suggested-preview"></div>
+            <div class="zo-template-card__info">
+              <span class="zo-template-card__name" id="suggested-name">Analyzing...</span>
+            </div>
+            <div class="zo-template-card__actions">
+              <button class="zo-btn zo-btn--small zo-btn--primary" id="btn-apply-suggested">Apply</button>
+              <button class="zo-btn zo-btn--small zo-btn--ghost" id="btn-customize-suggested">Customize</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="zo-divider"></div>
+
+        <!-- Template Actions -->
+        <div class="zo-actions">
+          <button class="zo-btn zo-btn--ghost" id="btn-import-template">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 01.5.5V13h13v-2.6a.5.5 0 011 0V13a1 1 0 01-1 1H1a1 1 0 01-1-1v-2.6a.5.5 0 01.5-.5z"/><path d="M7.646 11.854a.5.5 0 00.708 0l3-3a.5.5 0 00-.708-.708L8.5 10.293V1.5a.5.5 0 00-1 0v8.793L5.354 8.146a.5.5 0 10-.708.708l3 3z"/></svg>
+            Import
+          </button>
+          <button class="zo-btn zo-btn--ghost" id="btn-export-template">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 01.5.5V13h13v-2.6a.5.5 0 011 0V13a1 1 0 01-1 1H1a1 1 0 01-1-1v-2.6a.5.5 0 01.5-.5z"/><path d="M7.646 1.146a.5.5 0 01.708 0l3 3a.5.5 0 01-.708.708L8.5 2.707V11.5a.5.5 0 01-1 0V2.707L5.354 4.854a.5.5 0 11-.708-.708l3-3z"/></svg>
+            Export
+          </button>
+          <button class="zo-btn zo-btn--ghost" id="btn-save-custom">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V4.414A2 2 0 0014.414 3L12 .586A2 2 0 0010.586 0H2zm0 1h8v3a1 1 0 001 1h3v8H2V2zm9 0l3 3h-3V2z"/></svg>
+            Save as Template
+          </button>
+        </div>
+
+        <!-- Per-site Memory -->
+        <div class="zo-control-group zo-control-group--compact">
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Remember template for this site</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-remember-site" checked>
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Auto-suggest theme on new sites</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-auto-suggest" checked>
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ═══ Curve Editor Panel ═══ -->
+      <section class="zo-panel" id="panel-curve" role="tabpanel" aria-labelledby="tab-curve">
+        <div class="zo-control-group">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Contrast Curve</label>
+          </div>
+          <div class="zo-curve-editor" id="curve-editor">
+            <svg id="curve-svg" viewBox="0 0 256 256" class="zo-curve-svg">
+              <!-- Grid -->
+              <line x1="0" y1="64" x2="256" y2="64" class="zo-curve-grid"/>
+              <line x1="0" y1="128" x2="256" y2="128" class="zo-curve-grid"/>
+              <line x1="0" y1="192" x2="256" y2="192" class="zo-curve-grid"/>
+              <line x1="64" y1="0" x2="64" y2="256" class="zo-curve-grid"/>
+              <line x1="128" y1="0" x2="128" y2="256" class="zo-curve-grid"/>
+              <line x1="192" y1="0" x2="192" y2="256" class="zo-curve-grid"/>
+              <!-- Diagonal reference -->
+              <line x1="0" y1="256" x2="256" y2="0" class="zo-curve-diagonal"/>
+              <!-- Curve path -->
+              <path id="curve-path" class="zo-curve-path" d="M0,256 L256,0"/>
+              <!-- Control points (populated by JS) -->
+              <g id="curve-points"></g>
+            </svg>
+            <div class="zo-curve-labels">
+              <span class="zo-curve-label zo-curve-label--x">Input Luminance →</span>
+              <span class="zo-curve-label zo-curve-label--y">← Output</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curve Presets -->
+        <div class="zo-control-group">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Presets</label>
+          </div>
+          <div class="zo-segmented zo-segmented--wrap" id="seg-curve-presets">
+            <button class="zo-segmented__btn active" data-value="linear">Linear</button>
+            <button class="zo-segmented__btn" data-value="s-curve">S-Curve</button>
+            <button class="zo-segmented__btn" data-value="flat">Flat</button>
+            <button class="zo-segmented__btn" data-value="crushed-shadows">Crushed</button>
+          </div>
+        </div>
+
+        <p class="zo-hint">Click on the curve to add control points (max 5). Drag points to adjust. Double-click to remove.</p>
+      </section>
+
+      <!-- ═══ Accessibility Panel ═══ -->
+      <section class="zo-panel" id="panel-accessibility" role="tabpanel" aria-labelledby="tab-accessibility">
+        <!-- Contrast Checker -->
+        <div class="zo-control-group" id="control-contrast-checker">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Contrast Checker</label>
+          </div>
+          <div class="zo-contrast-display" id="contrast-display">
+            <div class="zo-contrast-preview" id="contrast-preview">
+              <span class="zo-contrast-preview__text">Sample Text Aa</span>
+            </div>
+            <div class="zo-contrast-info">
+              <div class="zo-contrast-ratio-large" id="contrast-ratio-display">—:1</div>
+              <div class="zo-contrast-levels">
+                <span class="zo-contrast-level" id="level-aa" data-status="unknown">AA</span>
+                <span class="zo-contrast-level" id="level-aaa" data-status="unknown">AAA</span>
+                <span class="zo-contrast-level" id="level-aa-large" data-status="unknown">AA Large</span>
+                <span class="zo-contrast-level" id="level-aaa-large" data-status="unknown">AAA Large</span>
+              </div>
+            </div>
+          </div>
+          <button class="zo-btn zo-btn--small zo-btn--accent" id="btn-fix-contrast" style="display: none;">
+            Fix to Nearest Compliant
+          </button>
+        </div>
+
+        <!-- Color Blindness -->
+        <div class="zo-control-group">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Color Vision Simulation</label>
+          </div>
+          <div class="zo-segmented zo-segmented--wrap" id="seg-cvd">
+            <button class="zo-segmented__btn active" data-value="none">Normal</button>
+            <button class="zo-segmented__btn" data-value="protanopia">Protanopia</button>
+            <button class="zo-segmented__btn" data-value="deuteranopia">Deuteranopia</button>
+            <button class="zo-segmented__btn" data-value="tritanopia">Tritanopia</button>
+          </div>
+        </div>
+
+        <!-- Dyslexia Font -->
+        <div class="zo-control-group zo-control-group--compact">
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Dyslexia-Friendly Font</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-dyslexia-font">
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <div class="zo-sub-controls" id="dyslexia-controls" style="display: none;">
+            <div class="zo-control-group__sub">
+              <label class="zo-label zo-label--sub" for="slider-letter-spacing">Letter Spacing</label>
+              <input type="range" class="zo-slider zo-slider--small" id="slider-letter-spacing" min="0" max="20" value="5" step="1">
+              <span class="zo-value zo-value--small" id="value-letter-spacing">0.05em</span>
+            </div>
+            <div class="zo-control-group__sub">
+              <label class="zo-label zo-label--sub" for="slider-line-height">Line Height</label>
+              <input type="range" class="zo-slider zo-slider--small" id="slider-line-height" min="12" max="30" value="18" step="1">
+              <span class="zo-value zo-value--small" id="value-line-height">1.8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="zo-control-group">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Keyboard Shortcuts</label>
+          </div>
+          <div class="zo-shortcuts-list">
+            <div class="zo-shortcut-row"><span>Toggle Dark Mode</span><kbd>Alt + D</kbd></div>
+            <div class="zo-shortcut-row"><span>Cycle Themes</span><kbd>Alt + T</kbd></div>
+            <div class="zo-shortcut-row"><span>Element Picker</span><kbd>Alt + P</kbd></div>
+            <div class="zo-shortcut-row"><span>Reading Mode</span><kbd>Alt + R</kbd></div>
+            <div class="zo-shortcut-row"><span>Brightness Up</span><kbd>Alt + ↑</kbd></div>
+            <div class="zo-shortcut-row"><span>Brightness Down</span><kbd>Alt + ↓</kbd></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Advanced / More Panel ═══ -->
+      <section class="zo-panel" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced">
+        <!-- Smart Features -->
+        <div class="zo-control-group zo-control-group--compact">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Smart Features</label>
+          </div>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Content-Aware Code Blocks</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-content-aware" checked>
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Process Iframes (experimental)</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-process-iframes">
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+        </div>
+
+        <!-- Reading Mode -->
+        <div class="zo-control-group">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Reading Mode</label>
+          </div>
+          <button class="zo-btn zo-btn--secondary zo-btn--full" id="btn-reading-mode">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 000 2.5v10a.5.5 0 00.707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 00.78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0016 12.5v-10a.5.5 0 00-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.81 8.985.936 8 1.783z"/></svg>
+            Toggle Reading Mode
+          </button>
+        </div>
+
+        <!-- Time of Day -->
+        <div class="zo-control-group zo-control-group--compact">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Time-of-Day Adaptation</label>
+          </div>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Enable time-of-day transitions</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-time-of-day">
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <div class="zo-sub-controls" id="time-controls" style="display: none;">
+            <div class="zo-control-row">
+              <div class="zo-control-field">
+                <label class="zo-label zo-label--sub" for="input-night-start">Night Start</label>
+                <input type="time" class="zo-time-input" id="input-night-start" value="20:00">
+              </div>
+              <div class="zo-control-field">
+                <label class="zo-label zo-label--sub" for="input-night-end">Night End</label>
+                <input type="time" class="zo-time-input" id="input-night-end" value="07:00">
+              </div>
+            </div>
+            <div class="zo-control-group__sub">
+              <label class="zo-label zo-label--sub" for="slider-transition-duration">Transition (min)</label>
+              <input type="range" class="zo-slider zo-slider--small" id="slider-transition-duration" min="10" max="120" value="30">
+              <span class="zo-value zo-value--small" id="value-transition-duration">30 min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eye Strain -->
+        <div class="zo-control-group zo-control-group--compact">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Eye-Strain Protection</label>
+          </div>
+          <label class="zo-switch-row">
+            <span class="zo-switch-row__label">Auto-adjust after long sessions</span>
+            <input type="checkbox" class="zo-checkbox" id="chk-eye-strain">
+            <span class="zo-switch-row__toggle"></span>
+          </label>
+          <div class="zo-sub-controls" id="eye-strain-controls" style="display: none;">
+            <div class="zo-control-group__sub">
+              <label class="zo-label zo-label--sub" for="slider-eye-strain-threshold">Threshold (minutes)</label>
+              <input type="range" class="zo-slider zo-slider--small" id="slider-eye-strain-threshold" min="15" max="120" value="45">
+              <span class="zo-value zo-value--small" id="value-eye-strain-threshold">45 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="zo-divider"></div>
+
+        <!-- Custom CSS -->
+        <div class="zo-control-group" id="control-custom-css">
+          <div class="zo-control-group__header">
+            <label class="zo-label">Custom CSS Override</label>
+            <span class="zo-badge zo-badge--pro">Advanced</span>
+          </div>
+          <textarea class="zo-code-editor" id="css-editor" placeholder="/* Add custom CSS for this site */&#10;body { }&#10;" rows="6" spellcheck="false"></textarea>
+          <button class="zo-btn zo-btn--small zo-btn--primary" id="btn-apply-css">Apply CSS</button>
+        </div>
+
+        <div class="zo-divider"></div>
+
+        <!-- History & Export -->
+        <div class="zo-control-group">
+          <div class="zo-control-group__header">
+            <label class="zo-label">History & Data</label>
+          </div>
+          <div class="zo-actions zo-actions--vertical">
+            <button class="zo-btn zo-btn--ghost zo-btn--full" id="btn-undo">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 110 10A4.995 4.995 0 015.27 11.5H3.91A6 6 0 108 2v1z"/><path d="M4.354 5.354L1 2v6h6L4.354 5.354z"/></svg>
+              Undo Last Change
+            </button>
+            <button class="zo-btn zo-btn--ghost zo-btn--full" id="btn-save-snapshot">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4a.5.5 0 00-.5.5V6H3.5a.5.5 0 000 1H4.5v1.5a.5.5 0 001 0V7h1.5a.5.5 0 000-1H5.5V4.5A.5.5 0 005 4z"/><path d="M2 2a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2H2zm12 1a1 1 0 011 1v8a1 1 0 01-1 1H2a1 1 0 01-1-1V4a1 1 0 011-1h12z"/></svg>
+              Save Snapshot
+            </button>
+            <button class="zo-btn zo-btn--ghost zo-btn--full" id="btn-export-all">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 01.5.5V13h13v-2.6a.5.5 0 011 0V13a1 1 0 01-1 1H1a1 1 0 01-1-1v-2.6a.5.5 0 01.5-.5z"/><path d="M7.646 1.146a.5.5 0 01.708 0l3 3a.5.5 0 01-.708.708L8.5 2.707V11.5a.5.5 0 01-1 0V2.707L5.354 4.854a.5.5 0 11-.708-.708l3-3z"/></svg>
+              Export All Settings
+            </button>
+            <button class="zo-btn zo-btn--ghost zo-btn--full" id="btn-import-all">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 01.5.5V13h13v-2.6a.5.5 0 011 0V13a1 1 0 01-1 1H1a1 1 0 01-1-1v-2.6a.5.5 0 01.5-.5z"/><path d="M7.646 11.854a.5.5 0 00.708 0l3-3a.5.5 0 00-.708-.708L8.5 10.293V1.5a.5.5 0 00-1 0v8.793L5.354 8.146a.5.5 0 10-.708.708l3 3z"/></svg>
+              Import Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- UX Features -->
+        <div class="zo-divider"></div>
+        <div class="zo-control-group">
+          <div class="zo-control-group__header">
+            <label class="zo-label">UI Overlays</label>
+          </div>
+          <div class="zo-actions">
+            <button class="zo-btn zo-btn--secondary" id="btn-toggle-hud">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H2a2 2 0 01-2-2V2z"/></svg>
+              HUD
+            </button>
+            <button class="zo-btn zo-btn--secondary" id="btn-split-preview">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 012-2h5v16H2a2 2 0 01-2-2V2zm9-2h5a2 2 0 012 2v12a2 2 0 01-2 2H9V0z"/></svg>
+              Split Preview
+            </button>
+          </div>
+        </div>
+
+        <!-- Open Full Options -->
+        <div class="zo-footer-link">
+          <a href="#" id="btn-open-options" class="zo-link">Open Full Settings Page →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="zo-status" id="zo-status">
+      <span class="zo-status__text" id="zo-status-text">Ready</span>
+      <span class="zo-status__sync" id="zo-sync-status" style="display: none;">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 100 10A5 5 0 008 3z"/></svg>
+        Synced
+      </span>
+    </footer>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="file-import-template" accept=".json" style="display: none;">
+  <input type="file" id="file-import-all" accept=".json" style="display: none;">
+
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/color-utils.js"></script>
+  <script src="../lib/template-schema.js"></script>
+  <script src="../lib/spline.js"></script>
+  <script src="../lib/message-bus.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

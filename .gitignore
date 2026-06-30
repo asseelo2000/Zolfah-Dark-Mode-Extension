@@ -1,0 +1,16 @@
+# Temporary plans
+temp_plans/
+
+# Specifications
+dark-mode-extension-feature-spec.md
+
+# Gemini IDE metadata
+.gemini/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Node temporary files
+node_modules/
+package-lock.json

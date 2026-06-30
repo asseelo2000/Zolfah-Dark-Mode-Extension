@@ -1,0 +1,95 @@
+{
+  "manifest_version": 3,
+  "name": "Zolfah",
+  "version": "1.0.0",
+  "description": "The ultimate dark mode experience — layered controls, smart theming, accessibility-first design.",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png"
+    },
+    "default_title": "Zolfah — Dark Mode"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/color-utils.js",
+        "lib/spline.js",
+        "lib/message-bus.js",
+        "lib/storage.js",
+        "lib/template-schema.js",
+        "lib/palette-extractor.js",
+        "lib/cvd-simulation.js",
+        "lib/selector-generator.js",
+        "lib/readability-heuristics.js",
+        "content/dark-engine.js",
+        "content/element-picker.js",
+        "content/reading-mode.js",
+        "content/hud.js",
+        "content/split-preview.js",
+        "content/content.js"
+      ],
+      "css": ["styles/injected-base.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "options_page": "options/options.html",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "alarms",
+    "scripting"
+  ],
+  "optional_permissions": [
+    "geolocation"
+  ],
+  "commands": {
+    "toggle-dark-mode": {
+      "suggested_key": {
+        "default": "Alt+D"
+      },
+      "description": "Toggle dark mode on/off"
+    },
+    "cycle-templates": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "Cycle through templates"
+    },
+    "toggle-element-picker": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Toggle element picker"
+    },
+    "toggle-reading-mode": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "Toggle reading mode"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/fonts/*", "assets/icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

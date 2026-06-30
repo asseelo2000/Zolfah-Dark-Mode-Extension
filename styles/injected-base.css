@@ -1,0 +1,11 @@
+/* Zolfah — Base Injected Stylesheet
+ * Minimal reset styles injected via content_scripts.
+ * The dark engine generates dynamic CSS custom properties on top of this.
+ */
+
+/* The dynamic stylesheet will be injected via JavaScript as #zolfah-dynamic-styles */
+/* This file provides the structural foundation */
+
+:root {
+  --zolfah-transition-speed: 200ms;
+}

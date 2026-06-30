@@ -1,0 +1,21 @@
+<!-- Zolfah SVG Logo Master -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="zolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EA8FE"/>
+      <stop offset="100%" stop-color="#B4A7D6"/>
+    </linearGradient>
+    <linearGradient id="zolGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D0D14"/>
+      <stop offset="100%" stop-color="#1A1A2E"/>
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#zolGradDark)" stroke="url(#zolGrad)" stroke-width="3"/>
+  <!-- Half-moon symbol -->
+  <path d="M48 64C48 46.33 62.33 32 80 32C80 32 68 38 68 64C68 90 80 96 80 96C62.33 96 48 81.67 48 64Z" fill="url(#zolGrad)"/>
+  <!-- Star accent -->
+  <circle cx="88" cy="40" r="4" fill="#6EA8FE" opacity="0.8"/>
+  <circle cx="92" cy="52" r="2.5" fill="#B4A7D6" opacity="0.6"/>
+  <circle cx="84" cy="48" r="1.5" fill="#6EA8FE" opacity="0.4"/>
+</svg>
