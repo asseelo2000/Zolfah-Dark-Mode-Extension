@@ -75,6 +75,30 @@
           <input type="range" class="zo-slider" id="slider-bg-darkness" min="0" max="100" value="85">
         </div>
 
+        <!-- Background Color -->
+        <div class="zo-control-group" id="control-bg-color">
+          <div class="zo-control-group__header">
+            <label class="zo-label" for="picker-bg-color">Background Color</label>
+            <div class="zo-color-input-wrap">
+              <input type="color" class="zo-color-picker" id="picker-bg-color" value="#1A1A2E">
+              <span class="zo-value zo-value--hex" id="value-bg-color">#1A1A2E</span>
+            </div>
+          </div>
+          <div class="zo-bg-swatches" id="bg-swatches">
+            <button class="zo-bg-swatch active" data-color="#1A1A2E" title="Midnight Indigo" style="--swatch-color: #1A1A2E;"></button>
+            <button class="zo-bg-swatch" data-color="#1E1E1E" title="Pure Dark" style="--swatch-color: #1E1E1E;"></button>
+            <button class="zo-bg-swatch" data-color="#0D1117" title="GitHub Dark" style="--swatch-color: #0D1117;"></button>
+            <button class="zo-bg-swatch" data-color="#1E2D2F" title="Ocean Depth" style="--swatch-color: #1E2D2F;"></button>
+            <button class="zo-bg-swatch" data-color="#2D1B2E" title="Plum Night" style="--swatch-color: #2D1B2E;"></button>
+            <button class="zo-bg-swatch" data-color="#1B2D1E" title="Forest Noir" style="--swatch-color: #1B2D1E;"></button>
+            <button class="zo-bg-swatch" data-color="#2E2417" title="Warm Ember" style="--swatch-color: #2E2417;"></button>
+            <button class="zo-bg-swatch" data-color="#2B1D1D" title="Rosewood" style="--swatch-color: #2B1D1D;"></button>
+            <button class="zo-bg-swatch" data-color="#17202A" title="Slate Abyss" style="--swatch-color: #17202A;"></button>
+            <button class="zo-bg-swatch" data-color="#000000" title="True Black" style="--swatch-color: #000000;"></button>
+          </div>
+          <p class="zo-hint zo-hint--inline">Pick a base color — the Darkness slider above still controls its depth.</p>
+        </div>
+
         <!-- Text Color -->
         <div class="zo-control-group" id="control-text-color">
           <div class="zo-control-group__header">

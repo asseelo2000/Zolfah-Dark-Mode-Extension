@@ -60,6 +60,7 @@
     setupMasterToggle();
     setupSliders();
     setupColorPickers();
+    setupBgSwatches();
     setupSegmentedControls();
     setupSwitches();
     setupButtons();
@@ -82,6 +83,10 @@
     setSlider('slider-bg-darkness', settings.bgDarkness, v => `${v}%`);
     setSlider('slider-text-brightness', settings.textBrightness, v => `${v}%`);
     setSlider('slider-border-contrast', settings.borderContrast, v => `${v}%`);
+
+    // Background color
+    setColorPicker('picker-bg-color', settings.bgColor || '#1A1A2E');
+    updateBgSwatchActive(settings.bgColor || '#1A1A2E');
 
     // Color pickers
     setColorPicker('picker-text-color', settings.textColor);
@@ -303,6 +308,12 @@
   // ─── Color Pickers ───────────────────────────────────
 
   function setupColorPickers() {
+    // Background color picker
+    bindColorPicker('picker-bg-color', 'value-bg-color', (v) => {
+      sendSettingsUpdate({ bgColor: v });
+      updateBgSwatchActive(v);
+    });
+
     bindColorPicker('picker-text-color', 'value-text-color', (v) => {
       sendSettingsUpdate({ textColor: v });
     });
@@ -313,6 +324,33 @@
 
     bindColorPicker('picker-link-visited', 'value-link-visited', (v) => {
       sendSettingsUpdate({ linkColorVisited: v });
+    });
+  }
+
+  // ─── Background Color Swatches ────────────────────────
+
+  function setupBgSwatches() {
+    const container = $('#bg-swatches');
+    if (!container) return;
+
+    container.addEventListener('click', (e) => {
+      const swatch = e.target.closest('.zo-bg-swatch');
+      if (!swatch) return;
+
+      const color = swatch.dataset.color;
+      setColorPicker('picker-bg-color', color);
+      updateBgSwatchActive(color);
+      sendSettingsUpdate({ bgColor: color });
+    });
+  }
+
+  function updateBgSwatchActive(currentColor) {
+    const normalized = (currentColor || '').toUpperCase();
+    $$('.zo-bg-swatch').forEach(swatch => {
+      swatch.classList.toggle(
+        'active',
+        swatch.dataset.color.toUpperCase() === normalized
+      );
     });
   }
 
@@ -805,7 +843,12 @@
     if (!currentSettings) return;
 
     const fgColor = currentSettings.textColor || '#E0E0E0';
-    const bgColor = currentSettings.bgColor || '#1A1A2E';
+    const bgColorBase = currentSettings.bgColor || '#1A1A2E';
+    // Compute effective bg color factoring in darkness for accurate contrast check
+    const bgDarkness = (currentSettings.bgDarkness || 85) / 100;
+    const bgHsl = ZoColorUtils.toHsl(bgColorBase);
+    const effectiveBgL = Math.max(0, bgHsl.l * (1 - bgDarkness * 0.8));
+    const bgColor = ZoColorUtils.hslToHex(bgHsl.h, bgHsl.s, Math.round(effectiveBgL));
 
     const result = ZoColorUtils.checkWcagCompliance(fgColor, bgColor);
 

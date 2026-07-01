@@ -425,6 +425,58 @@ body {
   box-shadow: 0 0 8px var(--zo-accent-glow);
 }
 
+/* ─── Background Color Swatches ────────────────────────── */
+.zo-bg-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--zo-space-sm);
+  margin-bottom: var(--zo-space-xs);
+}
+
+.zo-bg-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--zo-radius-sm);
+  border: 2px solid var(--zo-border-default);
+  background: var(--swatch-color);
+  cursor: pointer;
+  transition: all var(--zo-duration-fast) var(--zo-ease-smooth);
+  position: relative;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.zo-bg-swatch::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: calc(var(--zo-radius-sm) + 2px);
+  border: 2px solid transparent;
+  transition: border-color var(--zo-duration-fast) var(--zo-ease-smooth);
+  pointer-events: none;
+}
+
+.zo-bg-swatch:hover {
+  border-color: var(--zo-accent-primary);
+  transform: scale(1.12);
+  box-shadow: 0 0 10px rgba(110, 168, 254, 0.2);
+}
+
+.zo-bg-swatch.active {
+  border-color: var(--zo-accent-primary);
+  box-shadow: 0 0 12px rgba(110, 168, 254, 0.3);
+}
+
+.zo-bg-swatch.active::after {
+  border-color: var(--zo-accent-primary);
+}
+
+.zo-hint--inline {
+  margin-top: var(--zo-space-xs);
+  font-size: 10px;
+}
+
 /* ─── Control Row ──────────────────────────────────────── */
 .zo-control-row {
   display: flex;
