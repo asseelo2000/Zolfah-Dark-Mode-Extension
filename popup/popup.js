@@ -61,6 +61,7 @@
     setupSliders();
     setupColorPickers();
     setupBgSwatches();
+    setupCustomFontDropdown();
     setupSegmentedControls();
     setupSwitches();
     setupButtons();
@@ -106,12 +107,25 @@
     setSwitch('chk-content-aware', settings.contentAwareCode);
     setSwitch('chk-process-iframes', settings.contentAwareIframes);
     setSwitch('chk-dyslexia-font', settings.dyslexiaFontEnabled);
+    setSwitch('chk-custom-font', settings.customFontEnabled);
     setSwitch('chk-time-of-day', settings.timeOfDayEnabled);
     setSwitch('chk-eye-strain', settings.eyeStrainEnabled);
+
+    // Custom Font controls visibility
+    const fontControls = $('#custom-font-controls');
+    if (fontControls) {
+      fontControls.style.display = settings.customFontEnabled ? 'block' : 'none';
+    }
+    const searchInput = $('#input-font-search');
+    if (searchInput) {
+      searchInput.value = settings.customFontFamily || 'Default';
+    }
 
     // Dyslexia controls visibility
     if (settings.dyslexiaFontEnabled) {
       $('#dyslexia-controls').style.display = 'block';
+    } else {
+      $('#dyslexia-controls').style.display = 'none';
     }
 
     // Time controls visibility
@@ -354,6 +368,156 @@
     });
   }
 
+  // ─── Searchable Font Dropdown ──────────────────────────
+
+  const FONTS_LIST = [
+    // System / Web Safe
+    { name: 'Default', category: 'System' },
+    { name: 'Arial', category: 'System' },
+    { name: 'Tahoma', category: 'System' },
+    { name: 'Times New Roman', category: 'System' },
+    { name: 'Verdana', category: 'System' },
+    { name: 'Georgia', category: 'System' },
+    { name: 'Courier New', category: 'System' },
+    { name: 'Impact', category: 'System' },
+    { name: 'Segoe UI', category: 'System' },
+    { name: 'system-ui', category: 'System' },
+
+    // Arabic Google Fonts
+    { name: 'Cairo', category: 'Arabic' },
+    { name: 'Tajawal', category: 'Arabic' },
+    { name: 'Almarai', category: 'Arabic' },
+    { name: 'Amiri', category: 'Arabic' },
+    { name: 'El Messiri', category: 'Arabic' },
+    { name: 'Lemonada', category: 'Arabic' },
+    { name: 'Reem Kufi', category: 'Arabic' },
+    { name: 'Changa', category: 'Arabic' },
+    { name: 'IBM Plex Sans Arabic', category: 'Arabic' },
+    { name: 'Noto Sans Arabic', category: 'Arabic' },
+    { name: 'Noto Kufi Arabic', category: 'Arabic' },
+    { name: 'Alexandria', category: 'Arabic' },
+    { name: 'Ruwudu', category: 'Arabic' },
+    { name: 'Marhey', category: 'Arabic' },
+    { name: 'Lateef', category: 'Arabic' },
+    { name: 'Scheherazade New', category: 'Arabic' },
+
+    // English Google Fonts
+    { name: 'Roboto', category: 'English' },
+    { name: 'Open Sans', category: 'English' },
+    { name: 'Montserrat', category: 'English' },
+    { name: 'Lato', category: 'English' },
+    { name: 'Poppins', category: 'English' },
+    { name: 'Inter', category: 'English' },
+    { name: 'Oswald', category: 'English' },
+    { name: 'Playfair Display', category: 'English' },
+    { name: 'Merriweather', category: 'English' },
+    { name: 'Nunito', category: 'English' },
+    { name: 'Lora', category: 'English' },
+    { name: 'Ubuntu', category: 'English' },
+    { name: 'Raleway', category: 'English' },
+    { name: 'Quicksand', category: 'English' },
+    { name: 'Pacifico', category: 'English' },
+    { name: 'Dancing Script', category: 'English' }
+  ];
+
+  function setupCustomFontDropdown() {
+    const searchInput = $('#input-font-search');
+    const dropdown = $('#font-dropdown');
+    if (!searchInput || !dropdown) return;
+
+    function renderList(query = '') {
+      const q = query.toLowerCase().trim();
+      const filtered = FONTS_LIST.filter(font => 
+        font.name.toLowerCase().includes(q) || 
+        font.category.toLowerCase().includes(q)
+      );
+
+      dropdown.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const noResults = document.createElement('div');
+        noResults.className = 'zo-font-item';
+        noResults.style.cursor = 'default';
+        noResults.textContent = 'No fonts found';
+        dropdown.appendChild(noResults);
+        return;
+      }
+
+      const grouped = {};
+      filtered.forEach(font => {
+        if (!grouped[font.category]) {
+          grouped[font.category] = [];
+        }
+        grouped[font.category].push(font);
+      });
+
+      const currentFont = currentSettings.customFontFamily || 'Default';
+
+      Object.keys(grouped).forEach(category => {
+        const header = document.createElement('div');
+        header.className = 'zo-font-category';
+        header.textContent = category;
+        dropdown.appendChild(header);
+
+        grouped[category].forEach(font => {
+          const item = document.createElement('div');
+          item.className = 'zo-font-item';
+          if (font.name === currentFont) {
+            item.classList.add('active');
+          }
+          item.dataset.value = font.name;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = font.name;
+          if (font.name !== 'Default') {
+            nameSpan.style.fontFamily = `'${font.name}', sans-serif`;
+          }
+          item.appendChild(nameSpan);
+
+          const previewSpan = document.createElement('span');
+          previewSpan.className = 'zo-font-item__preview';
+          previewSpan.textContent = font.category === 'Arabic' ? 'أبجد' : 'Aa';
+          item.appendChild(previewSpan);
+
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            searchInput.value = font.name;
+            dropdown.style.display = 'none';
+            sendSettingsUpdate({ customFontFamily: font.name });
+            renderList(font.name);
+          });
+
+          dropdown.appendChild(item);
+        });
+      });
+    }
+
+    searchInput.addEventListener('focus', () => {
+      renderList('');
+      searchInput.select();
+      dropdown.style.display = 'block';
+    });
+
+    searchInput.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderList('');
+      dropdown.style.display = 'block';
+    });
+
+    searchInput.addEventListener('input', () => {
+      renderList(searchInput.value);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.zo-font-select-container')) {
+        dropdown.style.display = 'none';
+        if (searchInput.value !== currentSettings.customFontFamily) {
+          searchInput.value = currentSettings.customFontFamily || 'Default';
+        }
+      }
+    });
+  }
+
   function bindColorPicker(pickerId, valueId, onChange) {
     const picker = $(`#${pickerId}`);
     const valueEl = $(`#${valueId}`);
@@ -424,6 +588,11 @@
       ZoMessageBus.sendToContent(ZoMessageBus.MSG.TOGGLE_DYSLEXIA_FONT, {
         enabled: checked
       }, currentTabId).catch(() => {});
+    });
+
+    bindSwitch('chk-custom-font', (checked) => {
+      $('#custom-font-controls').style.display = checked ? 'block' : 'none';
+      sendSettingsUpdate({ customFontEnabled: checked });
     });
 
     bindSwitch('chk-time-of-day', (checked) => {

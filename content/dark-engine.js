@@ -15,6 +15,7 @@ const ZoDarkEngine = (() => {
   let styleElement = null;
   let customCssElement = null;
   let dyslexiaStyleElement = null;
+  let customFontStyleElement = null;
   let observer = null;
   let isActive = false;
   let rafPending = false;
@@ -25,6 +26,7 @@ const ZoDarkEngine = (() => {
   const STYLE_ID = 'zolfah-dynamic-styles';
   const CUSTOM_CSS_ID = 'zolfah-custom-css';
   const DYSLEXIA_CSS_ID = 'zolfah-dyslexia-css';
+  const CUSTOM_FONT_CSS_ID = 'zolfah-custom-font-css';
   const PROCESSED_ATTR = 'data-zolfah';
 
   // ─── Initialization ─────────────────────────────────────
@@ -69,6 +71,10 @@ const ZoDarkEngine = (() => {
     if (dyslexiaStyleElement) {
       dyslexiaStyleElement.remove();
       dyslexiaStyleElement = null;
+    }
+    if (customFontStyleElement) {
+      customFontStyleElement.remove();
+      customFontStyleElement = null;
     }
 
     // Remove processed attributes
@@ -117,6 +123,9 @@ const ZoDarkEngine = (() => {
 
     // Handle dyslexia font
     updateDyslexiaStyles();
+
+    // Handle custom font
+    updateCustomFontStyles();
   }
 
   function scheduleUpdate() {
@@ -472,6 +481,63 @@ code, pre, kbd, samp {
   font-family: inherit !important;
   letter-spacing: inherit !important;
   line-height: inherit !important;
+}
+`;
+  }
+
+  // ─── Custom Font Customization ──────────────────────────
+
+  const SYSTEM_FONTS = [
+    'Default', 'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New', 'Georgia', 'Impact',
+    'Lucida Console', 'Lucida Sans Unicode', 'Palatino Linotype', 'Tahoma',
+    'Times New Roman', 'Trebuchet MS', 'Verdana', 'Segoe UI', 'system-ui',
+    '-apple-system', 'BlinkMacSystemFont', 'Courier', 'Garamond', 'Bookman', 'Avant Garde',
+    'sans-serif', 'serif', 'monospace'
+  ];
+
+  function isSystemFontFamily(name) {
+    if (!name) return true;
+    return SYSTEM_FONTS.some(f => f.toLowerCase() === name.toLowerCase());
+  }
+
+  function updateCustomFontStyles() {
+    if (!settings.customFontEnabled || !settings.customFontFamily || settings.customFontFamily === 'Default') {
+      if (customFontStyleElement) {
+        customFontStyleElement.remove();
+        customFontStyleElement = null;
+      }
+      return;
+    }
+
+    if (!customFontStyleElement) {
+      customFontStyleElement = document.createElement('style');
+      customFontStyleElement.id = CUSTOM_FONT_CSS_ID;
+      document.head.appendChild(customFontStyleElement);
+    }
+
+    const fontName = settings.customFontFamily;
+    const isSystem = isSystemFontFamily(fontName);
+
+    let importRule = '';
+    if (!isSystem) {
+      const formattedName = fontName.replace(/\s+/g, '+');
+      importRule = `@import url('https://fonts.googleapis.com/css2?family=${formattedName}:wght@300;400;500;600;700&display=swap');\n\n`;
+    }
+
+    customFontStyleElement.textContent = `
+${importRule}
+body, p, span, li, td, th, a, label,
+article, section, main, div, input, button, select, textarea {
+  font-family: '${fontName}', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: '${fontName}', sans-serif !important;
+}
+
+[class*="logo"], [class*="brand"],
+code, pre, kbd, samp, .fa, .fab, .far, .fas, .material-icons, [class*="icon"] {
+  font-family: inherit !important;
 }
 `;
   }
