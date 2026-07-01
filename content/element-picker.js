@@ -35,7 +35,7 @@ const ZoElementPicker = (() => {
     // Create Shadow DOM host
     overlayHost = document.createElement('div');
     overlayHost.id = 'zolfah-picker-host';
-    overlayHost.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2147483647; pointer-events: none;';
+    overlayHost.style.cssText = 'all: initial !important; position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; z-index: 2147483647 !important; pointer-events: none !important; background: transparent !important; border: none !important; padding: 0 !important; margin: 0 !important; opacity: 1 !important; visibility: visible !important; display: block !important;';
     shadowRoot = overlayHost.attachShadow({ mode: 'closed' });
 
     // Inject styles into shadow
@@ -138,6 +138,11 @@ const ZoElementPicker = (() => {
 
   function onClick(e) {
     if (!isActive) return;
+
+    // Do not intercept clicks that originate inside the picker shadow DOM
+    if (e.target === overlayHost || (overlayHost && overlayHost.contains(e.target))) {
+      return;
+    }
 
     e.preventDefault();
     e.stopPropagation();
@@ -296,53 +301,64 @@ const ZoElementPicker = (() => {
   // ─── Selector Generation ──────────────────────────────
 
   function generateSelector(element) {
-    // Priority: id > data-* > stable class combo > nth-child
-    if (element.id) {
-      return `#${CSS.escape(element.id)}`;
-    }
-
-    // Check for data attributes
-    for (const attr of element.attributes) {
-      if (attr.name.startsWith('data-') && attr.name !== 'data-zolfah') {
-        return `[${attr.name}="${CSS.escape(attr.value)}"]`;
+    try {
+      // Priority: id > data-* > stable class combo > nth-child
+      if (element.id) {
+        return `#${CSS.escape(element.id)}`;
       }
-    }
 
-    // Class-based selector
-    if (element.className && typeof element.className === 'string') {
-      const classes = element.className.trim().split(/\s+/).filter(c => {
-        // Filter out dynamic/generated classes
-        return c.length > 2 && !/^[a-z]{1,2}\d{3,}$/i.test(c) && !/^css-/.test(c);
-      });
-
-      if (classes.length > 0) {
-        const selector = element.tagName.toLowerCase() + '.' + classes.slice(0, 3).map(CSS.escape).join('.');
-        // Verify it matches only expected elements
-        const matches = document.querySelectorAll(selector);
-        if (matches.length <= 5) {
-          return selector;
+      // Check for data attributes
+      if (element.attributes) {
+        for (const attr of element.attributes) {
+          if (attr.name.startsWith('data-') && attr.name !== 'data-zolfah') {
+            return `[${attr.name}="${CSS.escape(attr.value)}"]`;
+          }
         }
       }
-    }
 
-    // Fallback: nth-child path
-    const path = [];
-    let current = element;
-    while (current && current !== document.body) {
-      const parent = current.parentElement;
-      if (!parent) break;
+      // Class-based selector
+      if (element.className && typeof element.className === 'string') {
+        const classes = element.className.trim().split(/\s+/).filter(c => {
+          // Filter out dynamic/generated classes
+          return c.length > 2 && !/^[a-z]{1,2}\d{3,}$/i.test(c) && !/^css-/.test(c);
+        });
 
-      if (current.id) {
-        path.unshift(`#${CSS.escape(current.id)}`);
-        break;
+        if (classes.length > 0) {
+          try {
+            const selector = element.tagName.toLowerCase() + '.' + classes.slice(0, 3).map(CSS.escape).join('.');
+            // Verify it matches only expected elements
+            const matches = document.querySelectorAll(selector);
+            if (matches.length <= 5) {
+              return selector;
+            }
+          } catch (err) {
+            // Ignore syntax errors in querySelectorAll and fall back
+          }
+        }
       }
 
-      const index = Array.from(parent.children).indexOf(current) + 1;
-      path.unshift(`${current.tagName.toLowerCase()}:nth-child(${index})`);
-      current = parent;
-    }
+      // Fallback: nth-child path
+      const path = [];
+      let current = element;
+      while (current && current !== document.body && current !== document.documentElement) {
+        const parent = current.parentElement;
+        if (!parent) break;
 
-    return path.join(' > ');
+        if (current.id) {
+          path.unshift(`#${CSS.escape(current.id)}`);
+          break;
+        }
+
+        const index = Array.from(parent.children).indexOf(current) + 1;
+        path.unshift(`${current.tagName.toLowerCase()}:nth-child(${index})`);
+        current = parent;
+      }
+
+      return path.join(' > ') || element.tagName.toLowerCase();
+    } catch (e) {
+      console.warn('[Zolfah] generateSelector error:', e);
+      return element.tagName.toLowerCase();
+    }
   }
 
   // ─── Styles ────────────────────────────────────────────

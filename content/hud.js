@@ -30,11 +30,19 @@ const ZoHUD = (() => {
     hudHost = document.createElement('div');
     hudHost.id = 'zolfah-hud-host';
     hudHost.style.cssText = `
-      position: fixed;
-      top: ${position.y}px;
-      left: ${position.x}px;
-      z-index: 2147483646;
-      pointer-events: auto;
+      all: initial !important;
+      position: fixed !important;
+      top: ${position.y}px !important;
+      left: ${position.x}px !important;
+      z-index: 2147483646 !important;
+      pointer-events: auto !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      display: block !important;
     `;
 
     shadowRoot = hudHost.attachShadow({ mode: 'closed' });

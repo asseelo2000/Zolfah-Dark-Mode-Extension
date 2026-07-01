@@ -27,7 +27,7 @@ const ZoSplitPreview = (() => {
     // Create overlay
     overlayHost = document.createElement('div');
     overlayHost.id = 'zolfah-split-host';
-    overlayHost.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2147483645; pointer-events: none;';
+    overlayHost.style.cssText = 'all: initial !important; position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; z-index: 2147483645 !important; pointer-events: none !important; background: transparent !important; border: none !important; padding: 0 !important; margin: 0 !important; opacity: 1 !important; visibility: visible !important; display: block !important;';
     shadowRoot = overlayHost.attachShadow({ mode: 'closed' });
 
     const style = document.createElement('style');
