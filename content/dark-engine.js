@@ -230,16 +230,19 @@ summary, details,
 .text, [class*="text"], [class*="title"], [class*="heading"],
 [class*="label"], [class*="description"], [class*="content"] {
   color: var(--zolfah-text) !important;
+  ${s.textStrokeWidth > 0 ? `-webkit-text-stroke: ${s.textStrokeWidth}px ${s.textStrokeColor || s.bgColor || '#1A1A2E'} !important;` : ''}
 }
 
 /* ─── Links ────────────────────────────────────────────── */
 
 a, a * {
   color: var(--zolfah-link) !important;
+  ${s.textStrokeWidth > 0 ? `-webkit-text-stroke: ${s.textStrokeWidth}px ${s.textStrokeColor || s.bgColor || '#1A1A2E'} !important;` : ''}
 }
 
 a:visited, a:visited * {
   color: var(--zolfah-link-visited) !important;
+  ${s.textStrokeWidth > 0 ? `-webkit-text-stroke: ${s.textStrokeWidth}px ${s.textStrokeColor || s.bgColor || '#1A1A2E'} !important;` : ''}
 }
 
 /* ─── Backgrounds ──────────────────────────────────────── */

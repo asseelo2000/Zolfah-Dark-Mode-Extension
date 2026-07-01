@@ -84,6 +84,9 @@
     setSlider('slider-bg-darkness', settings.bgDarkness, v => `${v}%`);
     setSlider('slider-text-brightness', settings.textBrightness, v => `${v}%`);
     setSlider('slider-border-contrast', settings.borderContrast, v => `${v}%`);
+    setSlider('slider-text-stroke-width', settings.textStrokeWidth, v => `${parseFloat(v).toFixed(2)}px`);
+    setSlider('slider-letter-spacing', settings.dyslexiaLetterSpacing * 100, v => `${(v / 100).toFixed(2)}em`);
+    setSlider('slider-line-height', settings.dyslexiaLineHeight * 10, v => (v / 10).toFixed(1));
 
     // Background color
     setColorPicker('picker-bg-color', settings.bgColor || '#1A1A2E');
@@ -91,6 +94,7 @@
 
     // Color pickers
     setColorPicker('picker-text-color', settings.textColor);
+    setColorPicker('picker-text-stroke-color', settings.textStrokeColor || '#1A1A2E');
     setColorPicker('picker-link-unvisited', settings.linkColorUnvisited);
     setColorPicker('picker-link-visited', settings.linkColorVisited);
 
@@ -280,6 +284,11 @@
       sendSettingsUpdate({ borderContrast: parseInt(v) });
     });
 
+    // Text stroke width
+    bindSlider('slider-text-stroke-width', 'value-text-stroke-width', v => `${parseFloat(v).toFixed(2)}px`, (v) => {
+      sendSettingsUpdate({ textStrokeWidth: parseFloat(v) });
+    });
+
     // Letter spacing (dyslexia)
     bindSlider('slider-letter-spacing', 'value-letter-spacing', v => `${(v / 100).toFixed(2)}em`, (v) => {
       sendSettingsUpdate({ dyslexiaLetterSpacing: v / 100 });
@@ -330,6 +339,10 @@
 
     bindColorPicker('picker-text-color', 'value-text-color', (v) => {
       sendSettingsUpdate({ textColor: v });
+    });
+
+    bindColorPicker('picker-text-stroke-color', 'value-text-stroke-color', (v) => {
+      sendSettingsUpdate({ textStrokeColor: v });
     });
 
     bindColorPicker('picker-link-unvisited', 'value-link-unvisited', (v) => {
